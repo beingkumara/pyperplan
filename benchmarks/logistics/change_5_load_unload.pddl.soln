@@ -1,0 +1,3 @@
+(load-semi obj1 sem1 dep1)
+(move-semi sem1 dep1 dep2)
+(unload-semi obj1 sem1 dep2)

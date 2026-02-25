@@ -27,7 +27,7 @@
    :effect        (and (not (at ?pkg ?loc)) (in ?pkg ?truck)))
 
 (:action LOAD-AIRPLANE
-  :parameters   (?pkg - package ?airplane - airplane ?loc - place)
+  :parameters   (?pkg - package ?airplane - airplane ?loc - airport)
   :precondition (and (at ?pkg ?loc) (at ?airplane ?loc))
   :effect       (and (not (at ?pkg ?loc)) (in ?pkg ?airplane)))
 
@@ -37,7 +37,7 @@
   :effect       (and (not (in ?pkg ?truck)) (at ?pkg ?loc)))
 
 (:action UNLOAD-AIRPLANE
-  :parameters    (?pkg - package ?airplane - airplane ?loc - place)
+  :parameters    (?pkg - package ?airplane - airplane ?loc - airport)
   :precondition  (and (in ?pkg ?airplane) (at ?airplane ?loc))
   :effect        (and (not (in ?pkg ?airplane)) (at ?pkg ?loc)))
 
@@ -54,4 +54,25 @@
    (at ?airplane ?loc-from)
   :effect
    (and (not (at ?airplane ?loc-from)) (at ?airplane ?loc-to)))
+
+(:action MOVE-SEMI
+  :parameters (?semi - semi ?dep1 - depot ?dep2 - depot)
+  :precondition
+   (and (at ?semi ?dep1) (highway ?dep1 ?dep2 ?semi))
+  :effect
+   (and (not (at ?semi ?dep1)) (at ?semi ?dep2)))
+
+(:action LOAD-SEMI
+  :parameters(?pkg - package ?semi - semi ?dep - depot)
+  :precondition
+  (and (at ?pkg ?dep) (at ?semi ?dep))
+  :effect
+  (and (not (at ?pkg ?dep)) (in ?pkg ?semi)))
+
+(:action UNLOAD-SEMI
+  :parameters(?pkg - package ?semi - semi ?dep - depot)
+  :precondition
+  (and (in ?pkg ?semi) (at ?semi ?dep))
+  :effect
+  (and (not (in ?pkg ?semi)) (at ?pkg ?dep)))
 )
