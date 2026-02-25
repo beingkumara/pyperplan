@@ -4,10 +4,12 @@
 (define (domain logistics)
   (:requirements :strips :typing) 
   (:types truck
+          semi
           airplane - vehicle
           package
           vehicle - physobj
           airport
+          depot
           location - place
           city
           place 
@@ -15,6 +17,8 @@
   
   (:predicates 	(in-city ?loc - place ?city - city)
 		(at ?obj - physobj ?loc - place)
+    (highway ?dep1 - depot ?dep2 - depot ?veh - semi)
+    (air-highway ?airp1 - airport ?airp2 - airport ?veh - airplane)
 		(in ?pkg - package ?veh - vehicle))
   
 (:action LOAD-TRUCK
